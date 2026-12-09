@@ -30,6 +30,7 @@ jobs:
           PERSONAL_GITHUB_TOKEN: ${{ secrets.PERSONAL_GITHUB_TOKEN }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AI_MODEL: ${{ vars.AI_MODEL }}
+          REDACT_TERMS: ${{ secrets.REDACT_TERMS }}
           GITHUB_ORGS: "patshannon,bboxdigital,lavitrine"
           GITHUB_USERNAME: "patshannon"
 
