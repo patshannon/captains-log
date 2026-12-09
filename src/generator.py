@@ -96,7 +96,7 @@ def generate_log_entry(
     try:
         response = client.chat.completions.create(
             model=config.ai_model,
-            max_tokens=1024,
+            max_tokens=4096,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_message},
