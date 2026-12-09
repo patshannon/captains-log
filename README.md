@@ -32,6 +32,7 @@ Fill in your `.env`:
 | `AI_MODEL` | OpenRouter model ID (e.g. `anthropic/claude-sonnet-5.5`, `openai/gpt-4o`). Defaults to `anthropic/claude-sonnet-5.5`. |
 | `GITHUB_ORGS` | Comma-separated list of GitHub orgs to scrape |
 | `GITHUB_USERNAME` | Your GitHub username |
+| `REDACT_TERMS` | Optional. Comma-separated terms (product, client or system names) replaced with `[REDACTED]` before activity reaches the model |
 
 ## CLI Usage
 
@@ -64,6 +65,7 @@ Add these in repo **Settings → Secrets and variables → Actions**:
 - `PERSONAL_GITHUB_TOKEN` (secret)
 - `OPENROUTER_API_KEY` (secret)
 - `AI_MODEL` (variable — model names aren't sensitive, e.g. `anthropic/claude-sonnet-5.5`)
+- `REDACT_TERMS` (secret, optional — names to keep out of the published log)
 
 ## Log Format
 

@@ -41,6 +41,13 @@ def _strip_org_names(text: str, orgs: list[str]) -> str:
     return text
 
 
+def _redact_terms(text: str, terms: list[str]) -> str:
+    """Replace user-supplied terms (product, client or system names)."""
+    for term in terms:
+        text = re.sub(re.escape(term), "[REDACTED]", text, flags=re.IGNORECASE)
+    return text
+
+
 def _strip_ticket_keys(text: str, branch: bool = False) -> str:
     """Remove ticket keys. Branch names are matched case-insensitively."""
 
@@ -85,6 +92,7 @@ def _sanitize_text(
     is_private: bool,
     branch: bool = False,
 ) -> str:
+    text = _redact_terms(text, get_config().redact_terms)
     text = _strip_private_names(text, private_map)
     text = _strip_org_names(text, orgs)
     if is_private:

@@ -22,6 +22,7 @@ class Config:
     github_orgs: list[str] = field(default_factory=lambda: ["patshannon"])
     github_username: str = "patshannon"
     log_dir: str = "logs"
+    redact_terms: list[str] = field(default_factory=list)
 
     def __init__(self) -> None:
         project_root = _find_project_root()
@@ -37,6 +38,11 @@ class Config:
         ]
         self.github_username = os.getenv("GITHUB_USERNAME", "patshannon")
         self.log_dir = os.getenv("LOG_DIR", "logs")
+        self.redact_terms = [
+            term.strip()
+            for term in os.getenv("REDACT_TERMS", "").split(",")
+            if term.strip()
+        ]
 
     @staticmethod
     def _require(var: str) -> str:

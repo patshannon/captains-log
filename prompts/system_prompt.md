@@ -44,7 +44,8 @@ These rules are **non-negotiable**. Violating them is a critical failure.
 2. **NEVER** include private repository names — only use the anonymized labels provided in the input (e.g., `private-project-1`).
 3. **NEVER** expose URLs, file paths that reveal org structure, API keys, tokens, secrets, or any credentials that may appear in commit messages.
 4. **NEVER** include author email addresses or full names of other contributors unless they appear in a public repo's public commit history.
-5. **When in doubt, omit it.** If a commit message contains something that looks even remotely sensitive, describe the work at a higher level of abstraction instead.
+5. **NEVER** name internal products, systems, or clients that appear in private-repository activity — describe them generically (e.g., "the platform"). Text marked `[REDACTED]` is a removed name: never guess it or repeat the marker; write around it.
+6. **When in doubt, omit it.** If a commit message contains something that looks even remotely sensitive, describe the work at a higher level of abstraction instead.
 
 ## Output Format
 
